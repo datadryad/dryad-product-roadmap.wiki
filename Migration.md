@@ -16,7 +16,11 @@ Total size:
 1. For each Dryad package in DSpace:
    1. create `identifier` (≅ dataset) record in Stash database
       - using versionless DOI
-      1. for each version in the package
+      1. for each version in the package (**⚠️** note we might have to do
+         some extra bookkeeping to make sure versions don't come through
+         out of order)
+         1. capture version DOIs in version record (**⚠️** add a new field
+            to versions table)
          1. for each file in the Dryad package:
             1. create `upload` record in the Stash database, including:
                - file name
@@ -99,6 +103,10 @@ Total size:
 1. For each file-level DOI, update metadata and landing page at Datacite
    - **⚠️** As above, except we'll need to cross-reference from the file-level DOIs
      in the uploads table to the corresponding dataset to get the metadata and 
+1. For each version-specific DOI, update metadata and landing page at Datacite
+   - pro tem: use top-level landing page
+   - future: add version-specific landing pages
+   - pending curator discussion
 1. Launch party!
 1. Delete migrated S3 files
 
