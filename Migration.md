@@ -3,6 +3,14 @@
 This is a draft meant to serve as a basis for discussion. It is not a final
 proposal.
 
+Total size:
+
+- 13 TB of S3 content
+  - 9 TB public
+  - 4 TB work in progress, probably mostly orphaned
+- 20K objects
+- 260K files (incl. private files in workspaces)
+
 ## High-level migration process (path of least resistance):
 
 1. For each Dryad package in DSpace:
@@ -11,6 +19,8 @@ proposal.
       1. create `upload` record in the Stash database, including:
          - file name
          - HTTP URL of file in S3
+           - temporary URLs? (might time out)
+           - permanent URLs? (access control issues)
          - size
          - mime type
          - DOI (**⚠️** not currently supported by Dash)
@@ -28,6 +38,8 @@ proposal.
         data/features
 2. For each migrated record:
    1. validate presence of all Stash-required metadata
+      - **⚠️** not all Dryad packages have an abstract, so we'll need to populate
+        that?
       - **⚠️** Can we do this through the Stash API without performing a
         submit? E.g. by checking for the presense of `PATCH` in the
         `Allow:` header on the `/datasets/doi` URL? Probably not currently
@@ -53,12 +65,17 @@ proposal.
          - download Dryad data files and file-level READMEs from the S3
            URLs provided in the manifest to the Ingest server (in AWS),
            assigning them the filenames provided in the manifest
+           - **⚠️** authentication?
          - queue the files for storage
+           - largest file ~ 400GB, shouldn't require special handling
       3. The Merritt storage service will:
          - pull the files from the Ingest server
          - characterize them with Apache Tika 
          - create a storage manifest
          - upload the files back to S3
+           - need to have configured the Merritt collection to point to 
+             new Dryad S3 bucket
+             - match current Dryad S3 region/replication settings
          - verify the uploads
          - queue the storage manifest for inventory
       4. The Merritt inventory service will:
@@ -66,19 +83,39 @@ proposal.
          - populate the inventory database
       5. The Stash harvester (polling every 5 minutes, or more or less
          often if we determine it's necessary) will read the new objects
-         from the Merritt OAI-PMH feed, match up the DOIs, and mark those
-         datasets as successfully submitted
+         from the Merritt OAI-PMH feed
+         - populate Stash Solr index
+         - mark datasets as successfully submitted
 3. Validate migration, however we want to do that
 4. For each migrated DOI, update metadata and landing page at Datacite
    - **⚠️** The code basically exists to do this, but we'll need a script of some
      kind that can take in the list of DOIs and call that code, with access to the
      Stash database
+   - **Q:** Do we want to support current `datadryad.org/resource/doi*` URLs?
+     - either as the final destination, via Rails routing, or
+     - as a redirect
 5. For each file-level DOI, update metadata and landing page at Datacite
    - **⚠️** As above, except we'll need to cross-reference from the file-level DOIs
      in the uploads table to the corresponding dataset to get the metadata and 
-     landing page
 6. Launch party!
+7. Delete migrated S3 files
 
-       
+## TBD: Antivirus tags
+
+- Currently stored in S3 -- where should it be stored long term?
+
+## TBD: Public vs. private
+
+- Migrate everything?
+- Migrate everything > _&lt;arbitrary date&gt;_?
+- Keep old Dryad back-end running for ~ 1yr & migrate workspaces on demand?
+
+## TBD: DataONE member node support
+
+- use Merritt's GMN
+  - need to reconfigure Merritt GMN to link to content in Merritt rather
+    than replicate it physically to UNM?
+- shut down Dryad's custom member node
+- tell DataONE everything's been moved
 
    
