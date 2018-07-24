@@ -8,8 +8,8 @@ Total size:
 - 13 TB of S3 content
   - 9 TB public
   - 4 TB work in progress, probably mostly orphaned
-- 20K objects
-- 260K files (incl. private files in workspaces)
+- 20K public data packages
+- 260K total files (incl. private files in workspaces)
 
 ## High-level migration process (path of least resistance):
 
