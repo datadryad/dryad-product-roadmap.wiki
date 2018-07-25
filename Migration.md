@@ -79,7 +79,7 @@ For each file in the version, create an upload record in the Stash database,
 including:
 
 - file name
-- HTTP URL of file in S3 [**⚠️**](#dryad-s3-urls)
+- (temporary) HTTP URL of file in S3 [**⚠️**](#dryad-s3-urls)
 - size in bytes
 - MIME type
 - file-level DOI [**⚠️**](#additional-dois)
