@@ -60,8 +60,9 @@ High-level summary:
 5. **Harvesting:** Stash harvests the new records from the Merritt OAI-PMH
    field, populating the Solr database and marking the datasets as successfully
    submitted.
-6. **Validation:** Validate/QA the migration. (Somehow.) [**⚠️**](#qa)
-7. **DOI updates:** Update the metadata and landing page at Datacite for
+6. **Statistics:** Migrate usage statistics from the old SOLR indexes into Stash.
+7. **Validation:** Validate/QA the migration. (Somehow.) [**⚠️**](#qa)
+8. **DOI updates:** Update the metadata and landing page at Datacite for
    each DOI.
 
 ### Database migration
@@ -104,6 +105,14 @@ Validate the presence of all Stash-required metadata.
   exist in Dryad.
 - [**⚠️**](#programmatic-validation) We'll need a mechanism other than the
   submit page in the UI to identify validation issues.
+
+### Statistics
+
+[**⚠️**] Migrate usage statistics from Dryad's old SOLR indexes into Stash.
+
+Possible approaches:
+- For each data file and data package, retrieve the download and view statistics, and use the Stash API store them with the appropriate Stash dataset.
+- For each entry in the SOLR index, submit it to the Stash API (or MDC) as a use, and let the appropriate filtering occur.
 
 ### Submission to Merritt
 
