@@ -116,7 +116,10 @@ Possible approaches:
 
 ### Submission to Merritt
 
-Use the Stash API to submit each version. [**⚠️**](#version-submission)
+Use the Stash API to submit each version. ([**⚠️**](#version-submission)
+Note that we'll need to tweak the way Stash identifies the version to be
+submitted; and for each object we'll need to make sure one version is fully
+processed by Merritt before submitting the next version.)
 
 Stash will automagically create all Stash/Merritt special metadata files
 (`stash-wrapper.xml`, `datacite.xml`, `mrt-embargo.xml`, etc.), as well
@@ -143,14 +146,16 @@ The Ingest service:
 - reading the object manifest
 - downloading the data files from the URLs in the manifest [**⚠️**](#dryad-s3-urls)
   (checking hashes if provided)
-- queueing the object for storage 
+- posting the list of of files (also called a manifest, somewhat
+  confusingly: "storage manifest") to the storage service (synchronous
+  operation)
+- after Storage completes, queuing the storage manifest for inventory
 
 The Storage service:
 
 - pulling the files from Ingest
 - characterizing them with [Tika](https://tika.apache.org/)
 - uploading them to S3 [**⚠️**](#new-s3-bucket), verifying the uploads
-- queueing the object for inventory
 
 The Inventory service:
 
@@ -254,6 +259,8 @@ to validate without submitting.
 
 #### Version submission
 
+##### Stash issues
+
 The Stash API only knows how to submit datasets, not versions, and it
 assumes the existence of just one "in progress" version that needs to be
 submitted. We'll need to tweak this so the API code is a little smarter
@@ -265,6 +272,14 @@ the migration script to indicate which one it should.
 and
 [StashApi::ApplicationController#set_last_resource](https://github.com/CDL-Dryad/stash/blob/v0.2.29/stash_api/app/controllers/stash_api/application_controller.rb#L38-L40)-- and note that the logic there isn't quite consistent or
 concurrency-safe.)
+
+##### Stash → Merritt issues
+
+Merritt doesn't support simultaneously submitting multiple versions of the
+same object. We'll need to check that the previous version of each object
+has been completely processed before submitting the next one, probably by
+checking that it has appeared in the OAI-PMH feed, using the same hook we
+currently use to update the status from 'processing' to 'published'.
 
 ### New S3 bucket
 
