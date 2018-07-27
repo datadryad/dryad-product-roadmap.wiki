@@ -267,11 +267,12 @@ submitted. We'll need to tweak this so the API code is a little smarter
 about which "resource" (≅ version) it submits, and so there's some way for
 the migration script to indicate which one it should.
 
-(See
-[StashEngine::Identifier#in_progress_resource](https://github.com/CDL-Dryad/stash/blob/v0.2.29/stash_engine/app/models/stash_engine/identifier.rb#L81-#L85)
-and
-[StashApi::ApplicationController#set_last_resource](https://github.com/CDL-Dryad/stash/blob/v0.2.29/stash_api/app/controllers/stash_api/application_controller.rb#L38-L40)-- and note that the logic there isn't quite consistent or
-concurrency-safe.)
+See:
+
+- [StashEngine::Identifier#in_progress_resource](https://github.com/CDL-Dryad/stash/blob/v0.2.29/stash_engine/app/models/stash_engine/identifier.rb#L81-#L85)
+- [StashApi::ApplicationController#set_last_resource](https://github.com/CDL-Dryad/stash/blob/v0.2.29/stash_api/app/controllers/stash_api/application_controller.rb#L38-L40)
+
+And note that the logic there isn't quite consistent or concurrency-safe.
 
 ##### Stash → Merritt issues
 
