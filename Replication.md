@@ -1,5 +1,14 @@
 # Dryad–Merritt storage & replication workflow
 
+Currently, storage and replication for Dash are managed by Merritt, and the
+primary storage for all Dash deposits (with the exception of the DataONE
+collection stored at New Mexico) is in an S3 bucket administered and paid
+for by CDL.
+
+Under the Dryad/Dash partnership, storage and replication will continue to
+be managed by Merritt, but the primary storage for all Dash deposits will
+(eventually) be in an S3 bucket administered and paid for by Dryad.
+
 ## Current
 
 1. UC collections use the UCOP S3 bucket as their primary storage, and are
