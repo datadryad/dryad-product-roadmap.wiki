@@ -30,7 +30,7 @@ here.)
 2. The DataONE collection uses a UNM-hosted Merritt Cloudhost instance as
    its primary storage, and is not replicated to any secondary storage.
 
-![Replication: Current](images/replication-current-1440.png)
+[![Replication: Current](images/replication-current-1440.png)](images/replication-current-1440.png)
 
 ## UCSB rollout
 
@@ -40,7 +40,7 @@ here.)
    and then be replicated to a UCSB-hosted Merritt Cloudhost instance as
    secondary storage.
 
-![Replication: UCSB rollout](images/replication-ucsb-rollout-1440.png)
+[![Replication: UCSB rollout](images/replication-ucsb-rollout-1440.png)](images/replication-ucsb-rollout-1440.png)
 
 ## Dryad rollout
 
@@ -55,7 +55,7 @@ At the Dash/Dryad launch:
    basic level of redundancy.)
 
 
-![Replication: Dryad rollout](images/replication-dryad-rollout-1440.png)
+[![Replication: Dryad rollout](images/replication-dryad-rollout-1440.png)](images/replication-dryad-rollout-1440.png)
 
 ## Future
 
@@ -69,4 +69,4 @@ collections other than UCSB's has not been determined in any detail.
    other storage, e.g. UCSB's Cloudhost storage for UCSB's Dash collection,
    or SDSC for the UC Dash collections other than UCSB.
 
-![Replication: Future](images/replication-future-1440.png)
+[![Replication: Future](images/replication-future-1440.png)](images/replication-future-1440.png)
