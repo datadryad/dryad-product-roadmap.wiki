@@ -1,4 +1,4 @@
-# DSpace to Stash migration (draft)
+# DSpace to Stash migration
 
 Scope:
 
@@ -57,11 +57,11 @@ High-level summary:
 4. **Merritt ingest:** Merritt reads the data files out of the Dryad/DSpace
    S3 bucket, process them, and upload them to the new Dryad/Stash S3
    bucket.
-5. **Harvesting:** Stash harvests the new records from the Merritt OAI-PMH
+5. **Monitoring:** Stash-notifier harvests the new records from the Merritt OAI-PMH
    field, populating the Solr database and marking the datasets as successfully
-   submitted.
+   submitted. Dash_monitor checks the datasets in Dash and marks them as successfully completed in DSpace.
 6. **Statistics:** Migrate usage statistics from the old SOLR indexes into Stash.
-7. **Validation:** Validate/QA the migration. (Somehow.) [**⚠️**](#qa)
+7. **Validation:** Validate/QA the migration. [**⚠️**](#qa)
 8. **DOI updates:** Update the metadata and landing page at Datacite for
    each DOI.
 
