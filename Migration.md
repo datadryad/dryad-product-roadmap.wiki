@@ -9,8 +9,7 @@ Scope:
 - ~260K files
   - including work in progress
 
-**⚠️** Gotchas and new features are marked with **⚠️**. (Mostly.)
-Click on each **⚠️** for more details.
+**⚠️** Gotchas and new features are marked with **⚠️**. Click on each **⚠️** for more details.
 
 ## Table of contents
 
@@ -20,6 +19,7 @@ Click on each **⚠️** for more details.
   - [Submission to Merritt](#submission-to-merritt)
   - [Merritt ingest](#merritt-ingest)
   - [Harvesting](#harvesting)
+  - [Validation](#validation)
   - [DOI updates](#doi-updates)
 - [Additional features / work items](#additional-features--work-items)
   - [New Stash features](#new-stash-features)
@@ -40,7 +40,7 @@ Click on each **⚠️** for more details.
   - [Landing page URLs](#landing-page-urls)
   - [File DOI metadata](#file-doi-metadata)
   - [Version DOI metadata](#version-doi-metadata)
-  - [QA](#qa)
+- [Completed](#completed)
 
 ---
 
@@ -61,7 +61,7 @@ High-level summary:
    field, populating the Solr database and marking the datasets as successfully
    submitted. Dash_monitor checks the datasets in Dash and marks them as successfully completed in DSpace.
 6. **Statistics:** Migrate usage statistics from the old SOLR indexes into Stash.
-7. **Validation:** Validate/QA the migration. [**⚠️**](#qa)
+7. **Validation:** Validate/QA the migration.
 8. **DOI updates:** Update the metadata and landing page at Datacite for
    each DOI.
 
