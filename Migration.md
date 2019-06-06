@@ -45,9 +45,7 @@ Scope:
 
 ---
 
-## Migration process
-
-High-level summary:
+## Migration process -- High-level summary
 
 1. **Database migration:** Read the Dryad/DSpace database and create
    corresponding records in the Dryad/Stash database for each dataset,
@@ -65,6 +63,19 @@ High-level summary:
 7. **Validation:** Validate/QA the migration.
 8. **DOI updates:** Update the metadata and landing page at Datacite for
    each DOI.
+
+## Migration process -- Tasks for Completing
+
+- clear data from dryad-migration
+- migrate all archived items
+- migrate all curation workflow items (from past 2 years)
+- migrate all user workspace items (from past 2 years)
+- add isIdenticalTo relation for the ACESSESS DOIs pointing to the equivalent Dryad DOIs
+  - for 10.5061/dryad.bd157bv, add relatedIdentifier IsIdenticalTo 10.15143/C3.JEQ2013.12.0516.ds1 and 10.15143/C3.JEQ2013.12.0516.ds2
+- for 10.5061/dryad.c4m181p, add relatedIdentifier IsIdenticalTo 10.15143/C3.vzj2016.10.0092.ds
+- add isVersionOf field for morphobank items
+
+## Migration process -- Details of Subprocesses
 
 ### Database migration
 
