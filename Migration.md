@@ -31,8 +31,9 @@ Scope:
     - [Programmatic validation](#programmatic-validation)
     - [Version submission](#version-submission)
   - [New S3 bucket](#new-s3-bucket)
-- [Open questions](#open-questions)
+- [Resolved questions](#resolved-questions)
   - [Public vs private](#public-vs-private)
+- [Open questions](#open-questions)
   - [Dryad S3 URLs](#dryad-s3-urls)
   - [README name munging](#readme-name-munging)
   - [Required fields](#required-fields)
@@ -68,8 +69,7 @@ High-level summary:
 ### Database migration
 
 For each Dryad package in DSpace, create an identifier record (≅ dataset)
-in the Stash database, using the "versionless" DOI for the package. Open
-question: public vs. private (in-progress) data. [**⚠️**](#public-vs-private)
+in the Stash database, using the "versionless" DOI for the package. 
 
 For each version in the package, copy/convert the DSpace data into the 
 appropriate fields in the Dash database. [**⚠️**](#new-database-features)
@@ -290,14 +290,15 @@ currently use to update the status from 'processing' to 'published'.
 
 ---
 
-## Open questions
+## Resolved questions
 
 ### Public vs private
 
-- Migrate everything?
-- Migrate everything newer than some cutoff date?
-- Keep old Dryad back-end running for some time (1 year?) & migrate
-  workspaces on demand?
+We will migrate all "archived" items. 
+
+For items in curation workflow and user workspace, we will migrate everything that has been created in the past two years. A DSpace server will remain running with access to the other items, so curators can review it, and so any "missing" items can be migrated. 
+
+## Open questions
 
 ### Dryad S3 URLs
 
